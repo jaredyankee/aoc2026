@@ -37,6 +37,10 @@ function productOfArray (factors: Array<number>) {
     if (factors.filter(f => typeof f === "number").length !== factors.length) {
         throw new Error("'factors' must contain only numbers.");
     }
+    if (factors.includes(0)) {
+        return 0;
+    }
+    
     if (factors.length == 1) {
         return factors[0];
     }
