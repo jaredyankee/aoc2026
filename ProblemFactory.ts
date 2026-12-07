@@ -24,6 +24,19 @@ export class ProblemFactory {
     getSolution () {
         return this.solution;
     }
+
+    solveActiveProblem () {
+        if (!this.problem) {
+            throw new Error("There is no active problem");
+        }
+        this.solution = this.problem.fn(this.problem.parameters);
+    }
+
+    solveProblemById (id: string) {
+        this.problem = this.getProblemById(id);
+        this.solveActiveProblem();
+    }
+
     logSolution () {
 
         const details = `
