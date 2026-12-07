@@ -24,6 +24,27 @@ export class ProblemFactory {
     getSolution () {
         return this.solution;
     }
+    logSolution () {
+
+        const details = `
+===========================
+  ${this?.problem?.title ?? "Unknown Problem Id"}
+===========================
+        `;
+        console.log(details)
+        if (typeof this.solution == "object") {
+            console.log(`
+${JSON.stringify(this.solution, null, 2)}
+            `);
+        } else {
+            console.log(`
+${this.solution}
+            `);
+        }
+        console.log(`
+===========================    
+        `)
+    }
 } 
 
 export class Problem {
