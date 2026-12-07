@@ -12,10 +12,17 @@ export class ProblemFactory {
         }
     }
 
-    getProblem (id: string) {
+    getProblemById (id: string) {
         if (id in PROBLEM_DATA) {
             return PROBLEM_DATA[id];
         }
+    }
+    getProblem () {
+        return this.problem;
+    }
+
+    getSolution () {
+        return this.solution;
     }
 } 
 
