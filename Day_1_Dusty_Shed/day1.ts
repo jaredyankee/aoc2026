@@ -2,7 +2,7 @@
 import { ProblemFactory } from "../ProblemFactory";
 
 // finds the id that occurs the most in the Array of ids
-function rankByOccurences (ids: Array<number>): Map<number, number> {
+export function rankByOccurences (ids: Array<any>): Map<any, number> {
     const hashMap: Map<number, number> = new Map();
     for (const id of ids) {
         if (!hashMap.has(id)) {
@@ -40,7 +40,7 @@ function productOfArray (factors: Array<number>) {
     if (factors.includes(0)) {
         return 0;
     }
-    
+
     if (factors.length == 1) {
         return factors[0];
     }
