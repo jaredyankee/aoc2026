@@ -29,3 +29,32 @@ function fulminate (program: string) {
 
     return distance;
 }
+
+function optimizeProgram (program: string) {
+    // takes an array, must split program
+    const ORDER = ["r", "v", "b", "g", "y", "o"];
+
+    // borrowed from day1 puzzle
+    const rankedProgram = rankByOccurences(program.split(""));
+
+    let lastCode: string | null = null;
+    let code: string | null = null;
+
+    let distance = 0;
+
+    for (let i = 0; i < ORDER.length; i++) {
+        let count = rankedProgram.get(ORDER[i]);
+        if (count) {
+            if (code !== null) 
+                lastCode = code;
+            code = ORDER[i];    
+            distance = distance + (count * FARMLAND.length);
+            console.log("Distance: ", distance);
+            if (lastCode !== null) {
+                distance = distance - Math.abs(ORDER.indexOf(code) - ORDER.indexOf(lastCode));
+            }
+            console.log("Corrected: ", distance)
+        }
+    }
+    return distance;
+}
