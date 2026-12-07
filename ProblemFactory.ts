@@ -83,6 +83,9 @@ ${this.solution}
 ===========================    
         `)
     }
+    log () {
+        
+    }
 } 
 
 export class Problem {

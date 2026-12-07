@@ -59,12 +59,15 @@ function optimizeProgram (program: string) {
     return distance;
 }
 
+export function day2 (data: any): any {
     if (!data?.program) {
         throw new Error("Required parameters 'program' is not defined for day2 solution");
     }
 
-        return {
-            distancePartOne: fulminate(data.program),
-            distancePartTwo: optimizeProgram(data.program)
-        };
+    return {
+        distancePartOne: fulminate(data.program),
+        distancePartTwo: optimizeProgram(data.program)
+    };
+    
 
+}
