@@ -32,9 +32,34 @@ export class ProblemFactory {
         this.solution = this.problem.fn(this.problem.parameters);
     }
 
+    testActiveProblem () {
+        if (!this.problem) {
+            throw new Error("There is no active problem");
+        }
+        for (const test of this.problem.tests) {
+            let solution = this.problem.fn(test, 2);
+            console.log(`
+================
+INPUTS:
+${Object.keys(test).map(k => `${k}: ${test[k]}`).join("\n")}    
+================
+RESULT:
+${typeof solution === "object" ? JSON.stringify(solution, null, 2) : solution}
+================
+            `);
+        }
+    }
+
+    
+
     solveProblemById (id: string) {
         this.problem = this.getProblemById(id);
         this.solveActiveProblem();
+    }
+
+    testProblemById (id: string) {
+        this.problem = this.getProblemById(id);
+        this.testActiveProblem();
     }
 
     logSolution () {
@@ -63,6 +88,7 @@ ${this.solution}
 export class Problem {
     id: String = "";
     title: String = "";
+    tests: Array<any> = [];
     parameters: any;
     fn: Function | any;
 }
