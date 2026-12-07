@@ -64,4 +64,24 @@ export function day1 (data: any): Object {
         throw new Error("Required parameter 'ranks' is not defined for day1 solution.");
     }
 
+    const partOneResult = partOne(data);
+    const partTwoResult = partTwo(data);
+
+    return {
+        "partOne": partOneResult,
+        "partTwo": partTwoResult
+    };
 }
+
+function partOne (data: any): number {
+    const ranked: Map<number, number> = rankByOccurences(data.ids);
+    const ranks: Array<number> = maxRanks(ranked, data.ranks)
+    return productOfArray(ranks);
+}
+
+function partTwo (data: any): number {
+    const ranked: Map<number, number> = rankByOccurences(data.ids);
+    const ranks: Array<number> = minRanks(ranked, data.ranks);
+    return productOfArray(ranks);
+}
+
