@@ -28,6 +28,34 @@ function minRanks (rankings: Map<number, number>, ranks: number): Array<number> 
         .slice(0, ranks)
         .map(d => d[0]);
 }
+
+function productOfArray (factors: Array<number>) {
+    // verify all items in 'factors' are numeric
+    if (factors.length == 0) {
+        throw new Error("'factors' must have a length greater than 0");
+    }
+    if (factors.filter(f => typeof f === "number").length !== factors.length) {
+        throw new Error("'factors' must contain only numbers.");
+    }
+    if (factors.length == 1) {
+        return factors[0];
+    }
+    
+    // calculations
+    let product = factors[0] * factors[1];
+    if (factors.length == 2) {
+        return product;
+    }
+    for (let i = 2; i < factors.length; i++) {
+        product = product * factors[i];
+    }
+
+    return product;
+
+}
+
+// data comes from schema 'parameters'
+//here is just data.ids (list of ids)
 export function day1 (data: any): Object {
     if (!data?.ids) {
         throw new Error("Required parameter 'ids' is not defined for day1 solution.")
