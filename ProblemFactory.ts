@@ -1,9 +1,10 @@
-import { ProblemData } from "./data";
+import { ProblemData } from "./ProblemData";
 
 const PROBLEM_DATA = ProblemData;
 
 export class ProblemFactory {
-    problem: Object | null = null;
+    problem: Problem | null = null;
+    solution: any = null;
 
     constructor (id: string | null = null) {
         if (id !== null && id in PROBLEM_DATA) {
@@ -16,4 +17,11 @@ export class ProblemFactory {
             return PROBLEM_DATA[id];
         }
     }
+} 
+
+export class Problem {
+    id: String = "";
+    title: String = "";
+    parameters: any;
+    fn: Function | any;
 }
