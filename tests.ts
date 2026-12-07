@@ -6,9 +6,11 @@ function Test (id: string): void {
         throw new Error("Missing required parameter 'id'. Did you run this using `npx tsx tests.ts <id>` format?");
     }
     const tester: ProblemFactory = new ProblemFactory();
-
-    // day1 part1
-    tester.solveProblemById(id);
+    if (id.includes("-test")) {
+        tester.testProblemById(id);
+    } else {
+        tester.solveProblemById(id);
+    }
     tester.logSolution();
 }
 
